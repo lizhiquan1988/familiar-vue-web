@@ -16,6 +16,8 @@
        <div class="button" @click="resetTaken">服薬時間リセット</div>
        <div class="spacer"></div>
        <div class="button" @click="moveToSpeech">語音 Room</div>
+      <div class="spacer"></div>
+      <div class="button" @click="moveToPoker">Poker</div>
       <p>子供位置関連操作</p>
     <div v-if="updatingFlag===0">
           <div class="button" @click="getChildLocationAuto">自動更新</div>
@@ -127,6 +129,9 @@ export default {
     moveToSpeech() {
       this.$router.push({name:'speechToText'})
     },
+    moveToPoker() {
+      this.$router.push({name:'pokerGame'})
+    },
     resetTaken() {
       FamiliarService.resetTaken().then(response => {
         const rtnValue = response.data
@@ -139,7 +144,7 @@ export default {
       // instantiate map.  this method runs once after the vue component is mounted to the dom
       this.map = new mapboxgl.Map({
         accessToken:
-          "pk.eyJ1IjoibWFwYm94bGl6aGlxdWFuIiwiYSI6ImNsZWZkejFyZzA0cTIzeHQxMTYzd2hrcjIifQ.GB7FcwHXN4gjp98WboK-1g",
+          "",
         container: "map",
         style: "mapbox://styles/mapbox/streets-v11",
         minzoom: 5,

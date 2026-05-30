@@ -57,6 +57,10 @@ class FamiliarService {
     sendAudioTest() {
         return http.get("/openai/testAudio");
     }
+
+    getPokerData(roomId, playerId) {
+        return http.get(`/ws/poker?roomId=${roomId}&playerId=${playerId}`);
+    }
     
     // speechToTextCommit(formData) {
     //     return http.post('/assemblyai/uploadFile', formData, {headers:{
