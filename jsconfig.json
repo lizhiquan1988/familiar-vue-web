@@ -3,7 +3,6 @@
     "target": "es5",
     "ignoreDeprecations": "6.0",
     "module": "esnext",
-    "ignoreDeprecations": "6.0",
     "baseUrl": "./",
     "moduleResolution": "node",
     "paths": {
