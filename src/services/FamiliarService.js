@@ -61,6 +61,42 @@ class FamiliarService {
     getPokerData(roomId, playerId) {
         return http.get(`/ws/poker?roomId=${roomId}&playerId=${playerId}`);
     }
+
+    getCardCategories() {
+        return http.get("/api/card/categories");
+    }
+
+    getCardSeries(categoryId) {
+        return http.get("/api/card/series", {params: {categoryId}});
+    }
+
+    getCardSpecs(seriesId) {
+        return http.get("/api/card/specs", {params: {seriesId}});
+    }
+
+    createAdminCardCategory(data) {
+        return http.post("/api/admin/cards/categories", data);
+    }
+
+    createAdminCardSeries(data) {
+        return http.post("/api/admin/cards/series", data);
+    }
+
+    createAdminCardSpec(data) {
+        return http.post("/api/admin/cards/specs", data);
+    }
+
+    updateAdminCardSpecUnit(id, data) {
+        return http.put(`/api/admin/cards/specs/${id}/unit`, data);
+    }
+
+    uploadCardShownPicture(file) {
+        const formData = new FormData();
+        formData.append("file", file);
+        return http.post("/api/admin/cards/picture/upload", formData, {
+            headers: {"Content-Type": "multipart/form-data"}
+        });
+    }
     
     // speechToTextCommit(formData) {
     //     return http.post('/assemblyai/uploadFile', formData, {headers:{

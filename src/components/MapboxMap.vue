@@ -8,26 +8,21 @@
       </div>
     </div>
     <div v-else> 
-    <div class="text-container">
+    <div v-if="adminFlag" class="text-container">
       <p>ツール類</p>
-       <!-- <img alt="logo" src="../assets/img/familiar.png"> -->
-       <!-- <div class="button" @click="moveToTemp">温度湿度計</div> -->
-       <div class="spacer"></div>
-       <div class="button" @click="resetTaken">服薬時間リセット</div>
-       <div class="spacer"></div>
-       <div class="button" @click="moveToSpeech">語音 Room</div>
-      <div class="spacer"></div>
-      <div class="button" @click="moveToPoker">Poker</div>
+      <div class="button_margin" @click="goToTools">后台管理</div>
+    </div>
+    <div class="text-container">
       <p>子供位置関連操作</p>
-    <div v-if="updatingFlag===0">
-          <div class="button" @click="getChildLocationAuto">自動更新</div>
-          <div class="text-commend">*3秒毎に最新位置を取得できます。</div>
-    </div>
-        <div v-if="updatingFlag!==0">
-          <div class="button_margin" @click="stopUpdateChildLocation">自動更新中止</div>
-          <div v-if="trackChildLocationFlag" class="button_margin" @click="stopTrackChildLocation">追跡中止</div>
-          <div v-else class="button_margin" @click="trackChildLocation">追跡再開</div>
-    </div>
+      <div v-if="updatingFlag===0">
+        <div class="button" @click="getChildLocationAuto">自動更新</div>
+        <div class="text-commend">*3秒毎に最新位置を取得できます。</div>
+      </div>
+      <div v-if="updatingFlag!==0">
+        <div class="button_margin" @click="stopUpdateChildLocation">自動更新中止</div>
+        <div v-if="trackChildLocationFlag" class="button_margin" @click="stopTrackChildLocation">追跡中止</div>
+        <div v-else class="button_margin" @click="trackChildLocation">追跡再開</div>
+      </div>
     </div>
 
     <!-- <div class="button" @click="getChildRoute">ルート探索</div> -->
@@ -80,6 +75,7 @@ export default {
       updateTime: 0,
       trackChildLocationFlag: false,
       loginFlag: false,
+      adminFlag: false,
     };
   },
   mounted() {
@@ -102,6 +98,8 @@ export default {
       FamiliarGlobal.userId = localStorage.getItem('userId') === null? "": localStorage.getItem('userId');
       FamiliarGlobal.LoginFlag = this.loginFlag
       FamiliarGlobal.token = token
+      FamiliarGlobal.adminFlag = localStorage.getItem('adminFlag') === null? "": localStorage.getItem('adminFlag');
+      this.adminFlag = FamiliarGlobal.adminFlag === "1"
       console.log("userId:"+FamiliarGlobal.userId+" loginflag:"+this.loginFlag + " token:"+FamiliarGlobal.token)
       // トークン認証を実施
       if(token!=="") {
@@ -126,25 +124,18 @@ export default {
       localStorage.setItem('userId', "")
       this.Toast("再ログインしてください。")
     },
-    moveToSpeech() {
-      this.$router.push({name:'speechToText'})
-    },
-    moveToPoker() {
-      this.$router.push({name:'pokerGame'})
-    },
-    resetTaken() {
-      FamiliarService.resetTaken().then(response => {
-        const rtnValue = response.data
-        if(rtnValue === "ok") {
-          this.Toast("今日の服薬をリセットしました。", 3000)
-        }
-      });
+    goToTools() {
+      this.$router.push({name:'tools'})
     },
     createMap() {
+      const mapboxPublicToken = process.env.VUE_APP_MAPBOX_PUBLIC_TOKEN;
+      if (!mapboxPublicToken || !mapboxPublicToken.startsWith("pk.")) {
+        console.error("Mapbox map requires a public pk. token in VUE_APP_MAPBOX_PUBLIC_TOKEN.");
+        return;
+      }
       // instantiate map.  this method runs once after the vue component is mounted to the dom
       this.map = new mapboxgl.Map({
-        accessToken:
-          "",
+        accessToken: mapboxPublicToken,
         container: "map",
         style: "mapbox://styles/mapbox/streets-v11",
         minzoom: 5,

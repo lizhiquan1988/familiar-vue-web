@@ -66,15 +66,18 @@ export default {
               alert("アカウント名とパスワードが間違っています。");
             } else if (result.startsWith("UserId")) {
               var userIdArray = result.split(':')
-              if(userIdArray.length > 2) {
+              if(userIdArray.length > 3) {
                 FamiliarGlobal.userId = userIdArray[1]
                 FamiliarGlobal.LoginFlag = true
                 FamiliarGlobal.token = userIdArray[2]
+                FamiliarGlobal.adminFlag = userIdArray[3]
                 localStorage.setItem("loginFlag", true)
                 localStorage.setItem("userId", userIdArray[1])
                 localStorage.setItem("token", userIdArray[2])
+                localStorage.setItem("adminFlag", userIdArray[3])
                 console.log("token is :" + FamiliarGlobal.token)
                 console.log("userId is :" + FamiliarGlobal.userId)
+                console.log("adminFlag is :" + FamiliarGlobal.adminFlag)
                 this.resetForm("loginForm")
                 alert("ログイン成功。自動的にトップ画面に遷移する");
                 this.$router.push({name:'top'})
