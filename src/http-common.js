@@ -1,6 +1,6 @@
 import axios from "axios";
 
-export default axios.create({
+const http = axios.create({
   baseURL: "https://www.mimamaori.tech/",
   // baseURL: "http://192.168.11.16:8080/",
   headers: {
@@ -8,6 +8,17 @@ export default axios.create({
     // "Access-Control-Allow-Origin": "https://www.mimamaori.tech",
     // "Access-Control-Allow-Methods": "POST, PUT, PATCH, GET, DELETE, OPTIONS",
     "Access-Control-Allow-Headers": "*",
-    'Authorization': localStorage.getItem('token') ? 'Bearer ' + localStorage.getItem('token') : ''
   }
 });
+
+http.interceptors.request.use(config => {
+  const token = localStorage.getItem("token");
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  } else {
+    delete config.headers.Authorization;
+  }
+  return config;
+});
+
+export default http;
